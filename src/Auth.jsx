@@ -80,10 +80,9 @@ export default function Auth({ mode = 'login' }) {
         setSuccess('Login successful! Welcome back 💜')
       }
 
-      setTimeout(() => {
-        navigate('/dashboard')
-      }, 700)
-
+       setTimeout(() => {
+       navigate('/dashboard', { replace: true })
+         }, 700)
     } catch (err) {
       setError(
         err.message === 'Failed to fetch'

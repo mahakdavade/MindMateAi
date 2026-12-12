@@ -1629,3 +1629,221 @@ button:focus-visible, a:focus-visible {
     animation: none !important;
   }
 }
+/* ==========================================
+   MINDMATE AI — PREMIUM MOBILE NAVIGATION
+========================================== */
+
+@media (max-width: 640px) {
+
+  .navbar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-menu {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e6dcfa;
+    border-radius: 14px;
+    color: #7958d5;
+    background: linear-gradient(145deg, #ffffff, #f1eaff);
+    box-shadow: 0 5px 16px #8060c51a;
+    transition: all .25s ease;
+  }
+
+  .mobile-menu:active {
+    transform: scale(.94);
+  }
+
+  .mobile-nav-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 15px;
+    right: 15px;
+    z-index: 50;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 17px;
+    border: 1px solid #e9e0fa;
+    border-radius: 23px;
+
+    background: linear-gradient(
+      145deg,
+      #ffffff,
+      #faf7ff
+    );
+
+    box-shadow:
+      0 20px 55px #49346d20,
+      0 4px 12px #8060c510;
+
+    animation: mobile-menu-enter .22s ease-out;
+  }
+
+  .mobile-menu-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 5px 17px;
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid #eee7f8;
+  }
+
+  .mobile-menu-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+    color: white;
+
+    background: linear-gradient(
+      135deg,
+      #a78afa,
+      #7654dc
+    );
+
+    box-shadow: 0 6px 16px #9471e53d;
+  }
+
+  .mobile-menu-heading strong,
+  .mobile-menu-heading small {
+    display: block;
+  }
+
+  .mobile-menu-heading strong {
+    color: #352747;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mobile-menu-heading small {
+    margin-top: 4px;
+    color: #968aa8;
+    font-size: 11px;
+  }
+
+  .mobile-nav-item {
+    width: 100%;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 14px;
+
+    border: 1px solid #f0eafa;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #594a70;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+
+    transition:
+      background .2s ease,
+      border-color .2s ease,
+      transform .2s ease;
+  }
+
+  .mobile-nav-item > svg:first-child {
+    flex-shrink: 0;
+    color: #9271e5;
+  }
+
+  .mobile-nav-item span {
+    flex: 1;
+  }
+
+  .mobile-nav-arrow {
+    flex-shrink: 0;
+    color: #b3a2d1;
+  }
+
+  .mobile-nav-item:active {
+    transform: scale(.98);
+    background: #f5f0ff;
+    border-color: #d9cafa;
+  }
+
+  .mobile-nav-item.mobile-logout {
+    margin-top: 5px;
+    color: #bd668c;
+    background: #fff5f8;
+    border-color: #f8e2eb;
+  }
+
+  .mobile-nav-item.mobile-logout > svg:first-child,
+  .mobile-nav-item.mobile-logout .mobile-nav-arrow {
+    color: #cf7b9d;
+  }
+
+}
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DARK MODE MOBILE MENU */
+
+:root[data-theme="dark"] .mobile-nav-panel {
+  background: linear-gradient(145deg, #302741, #272036);
+  border-color: #514263;
+  box-shadow: 0 20px 55px #00000050;
+}
+
+:root[data-theme="dark"] .mobile-menu-heading {
+  border-color: #514263;
+}
+
+:root[data-theme="dark"] .mobile-menu-heading strong {
+  color: #fffaff;
+}
+
+:root[data-theme="dark"] .mobile-menu-heading small {
+  color: #c1b3d2;
+}
+
+:root[data-theme="dark"] .mobile-nav-item {
+  background: #382e49;
+  border-color: #514263;
+  color: #eee5fa;
+}
+
+:root[data-theme="dark"] .mobile-nav-item.mobile-logout {
+  background: #493044;
+  border-color: #69455d;
+  color: #ffc0d5;
+}
+
+:root[data-theme="dark"] .mobile-menu {
+  background: #382e49;
+  border-color: #514263;
+  color: #d8c5ff;
+}

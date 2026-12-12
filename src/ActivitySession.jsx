@@ -1,4 +1,4 @@
-   import { useState, useEffect, useRef, useCallback } from "react";
+    import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -417,6 +417,71 @@ export default function ActivitySession() {
   const currentInstruction =
     activity.steps[currentStep] || activity.steps[0];
 
+  /* VOICE SUPPORT */
+
+  const stopVoice = useCallback(() => {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+    }
+  }, []);
+
+  const speak = useCallback(
+    (message, force = false) => {
+      if (
+        (!voiceEnabled && !force) ||
+        !("speechSynthesis" in window) ||
+        typeof window.SpeechSynthesisUtterance === "undefined"
+      ) {
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+
+      // Clear any previous speech.
+      synth.cancel();
+
+      // Helps recover speech playback on mobile browsers.
+      synth.resume();
+
+      const utterance = new window.SpeechSynthesisUtterance(message);
+
+      const availableVoices = synth.getVoices();
+
+      const englishVoice =
+        availableVoices.find((voice) =>
+          voice.lang?.toLowerCase().startsWith("en-us")
+        ) ||
+        availableVoices.find((voice) =>
+          voice.lang?.toLowerCase().startsWith("en")
+        );
+
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+        utterance.lang = englishVoice.lang;
+      } else {
+        utterance.lang = "en-US";
+      }
+
+      utterance.rate = 0.9;
+      utterance.pitch = 1.03;
+      utterance.volume = 1;
+
+      utterance.onend = () => {
+        synth.resume();
+      };
+
+      utterance.onerror = (event) => {
+        console.warn("Activity voice playback:", event.error);
+        synth.resume();
+      };
+
+      // Speak immediately instead of waiting for a delayed callback.
+      synth.speak(utterance);
+    },
+    [voiceEnabled]
+  );
+
   /* BACK NAVIGATION */
 
   const handleBack = () => {
@@ -428,37 +493,6 @@ export default function ActivitySession() {
       navigate("/relaxation");
     }
   };
-
-  /* VOICE */
-
-  const stopVoice = useCallback(() => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }, []);
-
-  const speak = useCallback(
-    (message, force = false) => {
-      if (
-        (!voiceEnabled && !force) ||
-        !("speechSynthesis" in window)
-      ) {
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-
-      const utterance = new SpeechSynthesisUtterance(message);
-
-      utterance.lang = "en-US";
-      utterance.rate = 1;
-      utterance.pitch = 1.03;
-      utterance.volume = 1;
-
-      window.speechSynthesis.speak(utterance);
-    },
-    [voiceEnabled]
-  );
 
   /* MAIN TIMER */
 
@@ -537,6 +571,11 @@ export default function ActivitySession() {
   /* HANDLERS */
 
   const handleStart = () => {
+    // Mobile browsers may suspend speech until a user interaction.
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.resume();
+    }
+
     if (completed) {
       setSecondsLeft(totalSeconds);
       setCurrentStep(0);
@@ -582,6 +621,11 @@ export default function ActivitySession() {
       setVoiceEnabled(false);
     } else {
       setVoiceEnabled(true);
+
+      // Voice starts directly from the button interaction.
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.resume();
+      }
 
       if (isRunning) {
         speak(activity.guidance[currentStep], true);

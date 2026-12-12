@@ -1,11 +1,10 @@
-  import { useState, useEffect, useCallback } from 'react'
+   import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   BookHeart,
   Plus,
   Trash2,
   ArrowLeft,
-  RefreshCw,
 } from 'lucide-react'
 import './Journal.css'
 
@@ -59,9 +58,7 @@ export default function Journal() {
         }
 
         if (!response.ok) {
-          throw new Error(
-            data.message || 'Unable to load journal entries'
-          )
+          throw new Error(data.message || 'Unable to load journal entries')
         }
 
         if (!cancelled) {
@@ -69,9 +66,7 @@ export default function Journal() {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err.message || 'Unable to load journal entries.'
-          )
+          setError(err.message || 'Unable to load journal entries.')
         }
       } finally {
         if (!cancelled) {
@@ -84,47 +79,6 @@ export default function Journal() {
 
     return () => {
       cancelled = true
-    }
-  }, [token, navigate])
-
-  // Refresh journal entries
-  const loadEntries = useCallback(async () => {
-    if (!token) {
-      navigate('/login')
-      return
-    }
-
-    setLoading(true)
-    setError('')
-
-    try {
-      const response = await fetch(`${API_URL}/journal`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-
-      const data = await response.json()
-
-      if (response.status === 401) {
-        sessionStorage.removeItem('mindmate_token')
-        sessionStorage.removeItem('mindmate_user')
-        navigate('/login')
-        return
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || 'Unable to load journal entries'
-        )
-      }
-
-      setEntries(data.entries || [])
-    } catch (err) {
-      setError(err.message || 'Unable to refresh entries.')
-    } finally {
-      setLoading(false)
     }
   }, [token, navigate])
 
@@ -169,9 +123,7 @@ export default function Journal() {
       }
 
       if (!response.ok) {
-        throw new Error(
-          data.message || 'Unable to save journal entry'
-        )
+        throw new Error(data.message || 'Unable to save journal entry')
       }
 
       setEntries((previousEntries) => [
@@ -223,9 +175,7 @@ export default function Journal() {
       }
 
       if (!response.ok) {
-        throw new Error(
-          data.message || 'Unable to delete journal entry'
-        )
+        throw new Error(data.message || 'Unable to delete journal entry')
       }
 
       setEntries((previousEntries) =>
@@ -277,15 +227,6 @@ export default function Journal() {
           </div>
         </div>
 
-        <button
-          className="journal-refresh-btn"
-          onClick={loadEntries}
-          disabled={loading}
-          type="button"
-        >
-          <RefreshCw size={16} />
-          Refresh
-        </button>
       </header>
 
       <main className="journal-container">
