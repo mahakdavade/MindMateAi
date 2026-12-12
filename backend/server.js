@@ -31,6 +31,15 @@ app.use(
 // JSON middleware
 app.use(express.json({ limit: "10kb" }));
 
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Welcome to MindMate AI Backend!",
+    status: "Running",
+  });
+});
+
 // Health check
 app.get("/api/health", async (req, res) => {
   try {
@@ -71,7 +80,7 @@ app.use((req, res) => {
   });
 });
 
-// Global error handler (must have 4 parameters)
+// Global error handler
 app.use((error, req, res, next) => {
   console.error("Server Error:", error);
 

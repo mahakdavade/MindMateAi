@@ -5,6 +5,7 @@ import './Auth.css'
 
 const API_URL = 'http://localhost:5000/api'
 
+
 export default function Auth({ mode = 'login' }) {
   const navigate = useNavigate()
 
