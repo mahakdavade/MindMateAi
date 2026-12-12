@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Brain, Mail, Lock, User, ArrowLeft } from 'lucide-react'
 import './Auth.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 
 export default function Auth({ mode = 'login' }) {
